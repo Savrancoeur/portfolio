@@ -196,27 +196,42 @@ main {
 ========================= */
 
 .brand {
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  color: var(--yellow);
-
-  font-family: var(--mono);
-  font-size: 18px;
-  font-weight: 500;
+  width: 42px;
+  height: 42px;
 
   text-decoration: none;
 
-  padding: 8px 10px;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 5px;
+  display: block;
+
+  object-fit: contain;
 
   transition:
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    letter-spacing 0.4s ease;
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.3s ease;
 }
 
 .brand:hover {
-  transform: translateY(-2px);
-  letter-spacing: 0.08em;
+  transform: rotate(-4deg) scale(1.08);
 }
+
+.brand:hover .brand-icon {
+  transform: scale(1.08);
+}
+
+
 
 
 /* =========================
@@ -3180,338 +3195,389 @@ main {
   background: var(--yellow-light);
   padding: 0 5px;
 }
+
+
 /* =========================
-   TOOLBOX — INTERACTIVE GRID
+   SKILLBOX
 ========================= */
 
-.toolbox {
+.skillbox {
   position: relative;
-  background: var(--purple);
-  color: var(--yellow);
-  border-color: rgba(255, 216, 77, 0.25);
-  overflow: hidden;
-}
-
-.toolbox .section-meta {
-  color: var(--yellow);
 }
 
 
-/* =========================
-   BACKGROUND GRID
-========================= */
+/* HEADER */
 
-.toolbox::before {
-  content: '';
+.skillbox .section-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
-  position: absolute;
-  inset: 0;
+  padding-bottom: 20px;
 
-  background-image:
-    linear-gradient(
-      rgba(255, 216, 77, 0.035) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 216, 77, 0.035) 1px,
-      transparent 1px
-    );
-
-  background-size: 60px 60px;
-
-  pointer-events: none;
-}
-
-.toolbox > * {
-  position: relative;
-  z-index: 2;
-}
-
-
-/* =========================
-   TOOLBOX GRID
-========================= */
-
-.toolbox-grid {
-  display: grid;
-
-  grid-template-columns: repeat(2, 1fr);
-
-  border-top: 1px solid rgba(255, 216, 77, 0.25);
-  border-left: 1px solid rgba(255, 216, 77, 0.25);
-}
-
-
-/* =========================
-   TOOL
-========================= */
-
-.tool {
-  position: relative;
-
-  min-height: 360px;
-
-  padding: 40px;
-
-  overflow: hidden;
-
-  border-right: 1px solid rgba(255, 216, 77, 0.25);
-  border-bottom: 1px solid rgba(255, 216, 77, 0.25);
-
-  transition:
-    background 0.5s ease,
-    color 0.5s ease,
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-
-/* =========================
-   GIANT BACKGROUND NUMBER
-========================= */
-
-.tool::before {
-  content: attr(data-number);
-
-  position: absolute;
-
-  right: -20px;
-  bottom: -75px;
-
-  font-family: var(--heading);
-  font-size: 220px;
-  font-weight: 700;
-
-  line-height: 1;
-
-  color: transparent;
-
-  -webkit-text-stroke: 1px rgba(255, 216, 77, 0.08);
-
-  pointer-events: none;
-
-  transition:
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    -webkit-text-stroke-color 0.5s ease;
-}
-
-
-/* =========================
-   NUMBER
-========================= */
-
-.tool > span {
-  position: relative;
-  z-index: 3;
+  border-bottom: 1px solid var(--border);
 
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+
+  color: var(--purple);
+}
+
+
+/* INTRO */
+
+.skillbox-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 40px;
+
+  padding: 55px 0 70px;
+}
+
+.skillbox-intro h2 {
+  margin: 0;
+
+  font-family: var(--heading);
+  font-size: clamp(38px, 6vw, 82px);
+
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+
+  color: var(--purple-dark);
+}
+
+.skill-index {
+  padding-bottom: 5px;
+
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+
+  color: var(--purple);
+  opacity: 0.55;
+
+  white-space: nowrap;
+}
+
+
+/* MAIN GRID */
+
+.skillbox-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+
+/* GROUP */
+
+.skill-group {
+  padding: 32px 35px 38px;
+
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+
+/* GROUP HEADER */
+
+.skill-group-header {
+  display: flex;
+  align-items: baseline;
+
+  gap: 18px;
+
+  margin-bottom: 30px;
+}
+
+.skill-group-header span {
+  font-family: var(--mono);
+
+  font-size: 9px;
+
+  color: var(--purple);
 
   opacity: 0.5;
-
-  transition:
-    opacity 0.4s ease,
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-
-/* =========================
-   TITLE
-========================= */
-
-.tool h3 {
-  position: relative;
-  z-index: 3;
-
-  margin: 90px 0 15px;
-
-  font-size: clamp(40px, 6vw, 75px);
-
-  line-height: 0.85;
-
-  letter-spacing: -0.07em;
-
-  transform-origin: left center;
-
-  transition:
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    letter-spacing 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-
-/* =========================
-   DESCRIPTION
-========================= */
-
-.tool p {
-  position: relative;
-  z-index: 3;
-
+.skill-group-header h3 {
   margin: 0;
 
   font-family: var(--mono);
+
   font-size: 10px;
+  font-weight: 500;
 
-  opacity: 0.6;
+  letter-spacing: 0.14em;
+
+  color: var(--purple-dark);
+}
+
+
+/* SKILL ROW */
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid var(--border);
 
   transition:
-    opacity 0.4s ease,
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    padding-left 0.3s ease,
+    background 0.3s ease;
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+}
+
+.skill-row span {
+  font-family: var(--mono);
+
+  font-size: 10px;
+  letter-spacing: 0.06em;
+
+  color: var(--purple-dark);
+}
+
+.skill-row strong {
+  min-width: 35px;
+
+  text-align: right;
+
+  font-family: var(--heading);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: var(--purple);
+}
+
+.skill-row:hover {
+  padding-left: 8px;
 }
 
 
-/* =========================
-   HOVER PANEL
-========================= */
+/* LANGUAGES */
 
-.tool::after {
-  content: '';
-
-  position: absolute;
-
-  left: 0;
-  bottom: 0;
-
-  width: 100%;
-  height: 0;
-
-  background: var(--yellow);
-
-  z-index: 1;
-
-  transition:
-    height 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+.language-list {
+  display: flex;
+  flex-direction: column;
 }
 
-.tool:hover::after {
-  height: 100%;
+.language-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 0;
+
+  border-bottom: 1px solid var(--border);
 }
 
-.tool:hover {
+.language-row:last-child {
+  border-bottom: none;
+}
+
+.language-row span {
+  font-family: var(--mono);
+
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.language-row strong {
+  font-family: var(--heading);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: var(--purple);
+}
+
+
+/* CURRENTLY LEARNING */
+
+.learning-section {
+  position: relative;
+
+  margin-top: 55px;
+
+  padding: 35px;
+
+  border: 1px solid var(--border);
+
+  background: var(--yellow-light);
+}
+
+.learning-list {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  border-top: 1px solid var(--border);
+}
+
+.learning-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 22px 18px;
+
+  border-right: 1px solid var(--border);
+}
+
+.learning-item:first-child {
+  padding-left: 0;
+}
+
+.learning-item:last-child {
+  border-right: none;
+}
+
+.learning-item span {
+  font-family: var(--mono);
+
+  font-size: 10px;
+  letter-spacing: 0.07em;
+}
+
+.learning-item strong {
+  font-family: var(--heading);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--purple);
+}
+
+.learning-footer {
+  margin-top: 25px;
+
+  text-align: right;
+
+  font-family: var(--mono);
+
+  font-size: 9px;
+  letter-spacing: 0.14em;
+
   color: var(--purple);
 }
 
 
 /* =========================
-   HOVER CONTENT
+   TABLET
 ========================= */
 
-.tool:hover > span {
-  opacity: 1;
+@media (max-width: 800px) {
 
-  transform: translateY(-5px);
-}
+  .skillbox-intro {
+    flex-direction: column;
+    align-items: flex-start;
 
-.tool:hover h3 {
-  transform: translateX(10px);
-
-  letter-spacing: -0.045em;
-}
-
-.tool:hover p {
-  opacity: 1;
-
-  transform: translateX(10px);
-}
-
-
-/* =========================
-   BACKGROUND NUMBER HOVER
-========================= */
-
-.tool:hover::before {
-  transform:
-    translate(-25px, -20px)
-    rotate(-4deg);
-
-  -webkit-text-stroke-color: rgba(84, 32, 128, 0.12);
-}
-
-
-/* =========================
-   CORNER MARKER
-========================= */
-
-.tool {
-  --corner-size: 14px;
-}
-
-.tool .tool-corner {
-  display: none;
-}
-
-
-/* =========================
-   HOVER CORNER
-========================= */
-
-.tool:hover {
-  box-shadow:
-    inset 0 0 0 1px rgba(84, 32, 128, 0.15);
-}
-
-
-/* =========================
-   TOP TECHNICAL LINE
-========================= */
-
-.tool h3::before {
-  content: '';
-
-  position: absolute;
-
-  left: 0;
-  top: -18px;
-
-  width: 0;
-  height: 1px;
-
-  background: currentColor;
-
-  transition:
-    width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.tool:hover h3::before {
-  width: 55px;
-}
-
-
-/* =========================
-   TOOL NUMBER PULSE
-========================= */
-
-.tool:hover > span::after {
-  content: ' ACTIVE';
-
-  margin-left: 8px;
-
-  font-size: 7px;
-
-  letter-spacing: 0.1em;
-
-  animation: toolActive 0.4s ease forwards;
-}
-
-@keyframes toolActive {
-  from {
-    opacity: 0;
-    transform: translateX(-5px);
+    padding: 45px 0 55px;
   }
 
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  .skill-index {
+    padding-bottom: 0;
   }
+
+  .skillbox-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .learning-item:nth-child(2) {
+    border-right: none;
+  }
+
 }
 
 
 /* =========================
-   GRID HOVER ENERGY
+   MOBILE
 ========================= */
 
-.tool:hover {
-  z-index: 5;
+@media (max-width: 500px) {
+
+  .skillbox .section-meta {
+    font-size: 8px;
+  }
+
+  .skillbox-intro {
+    padding: 40px 0 45px;
+  }
+
+  .skillbox-intro h2 {
+    font-size: clamp(34px, 11vw, 55px);
+  }
+
+  .skill-group {
+    padding: 28px 22px 30px;
+  }
+
+  .skill-group-header {
+    margin-bottom: 22px;
+  }
+
+  .skill-row {
+    padding: 12px 0;
+  }
+
+  .skill-row span {
+    font-size: 9px;
+  }
+
+  .skill-row strong {
+    font-size: 14px;
+  }
+
+  .learning-section {
+    margin-top: 35px;
+    padding: 25px 20px;
+  }
+
+  .learning-list {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-item,
+  .learning-item:first-child {
+    padding: 17px 0;
+
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .learning-item:last-child {
+    border-bottom: none;
+  }
+
+  .learning-footer {
+    font-size: 8px;
+  }
+
 }
 
 /* =========================
@@ -6249,117 +6315,7 @@ main {
   }
 }
 
-/* =========================================================
-   RESPONSIVE — TOOLBOX
-========================================================= */
 
-@media (max-width: 900px) {
-
-  .toolbox {
-    padding-left: 5vw;
-    padding-right: 5vw;
-  }
-
-  .toolbox-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tool {
-    min-height: 260px;
-
-    padding: 35px 0;
-
-    border-right: none;
-
-    border-top: 1px solid rgba(245, 197, 24, 0.25);
-  }
-
-  .tool h3 {
-    margin: 55px 0 15px;
-
-    font-size: clamp(50px, 10vw, 85px);
-  }
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 600px) {
-
-  .toolbox {
-    padding-left: 5vw;
-    padding-right: 5vw;
-  }
-
-  /* -------------------------
-     SECTION HEADER
-  ------------------------- */
-
-  .toolbox .section-meta {
-    margin-bottom: 45px;
-  }
-
-  /* -------------------------
-     TOOL LIST
-  ------------------------- */
-
-  .toolbox-grid {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .tool {
-    min-height: 0;
-
-    padding: 28px 0 32px;
-
-    border-right: none;
-
-    border-top: 1px solid rgba(245, 197, 24, 0.25);
-  }
-
-  .tool:last-child {
-    border-bottom: 1px solid rgba(245, 197, 24, 0.25);
-  }
-
-  /* -------------------------
-     NUMBER
-  ------------------------- */
-
-  .tool span {
-    font-size: 8px;
-  }
-
-  /* -------------------------
-     TITLE
-  ------------------------- */
-
-  .tool h3 {
-    margin: 35px 0 12px;
-
-    font-size: 15vw;
-
-    line-height: 0.8;
-
-    letter-spacing: -0.08em;
-  }
-
-  /* -------------------------
-     DESCRIPTION
-  ------------------------- */
-
-  .tool p {
-    margin: 0;
-
-    font-size: 8px;
-
-    line-height: 1.6;
-
-    letter-spacing: 0.03em;
-  }
-}
 
 /* =========================================================
    RESPONSIVE — CERTIFICATES
@@ -6603,60 +6559,107 @@ main {
 }
 
 /* =========================
-   FOOTER
+   SITE FOOTER
 ========================= */
 
 .site-footer {
-  position: relative;
-
+  width: 100%;
+  min-height: 120px;
   padding: 30px 7vw;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
 
   background: var(--purple-deep);
   color: var(--yellow);
 
-  border-top: 1px solid rgba(255, 216, 77, 0.15);
+  border-top: 1px solid rgba(255, 216, 77, 0.2);
 
-  overflow: hidden;
+  font-family: var(--mono);
+
+  box-sizing: border-box;
 }
 
-.footer-main {
-  position: relative;
-  z-index: 2;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  min-height: 55px;
-}
 
 /* =========================
-   BRAND
+   LEFT — BRAND
 ========================= */
 
 .footer-brand {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
+
+  min-width: 0;
 }
 
-.footer-brand span {
-  font-family: var(--mono);
+.footer-mark {
+  flex-shrink: 0;
 
-  font-size: 18px;
-  font-weight: 500;
+  font-family: var(--heading);
+  font-size: 28px;
+  font-weight: 700;
+
+  letter-spacing: -0.08em;
+  line-height: 1;
+
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.footer-brand p {
-  margin: 0;
+.footer-brand:hover .footer-mark {
+  transform: translateX(5px);
+}
 
+.footer-name {
   font-family: var(--mono);
   font-size: 8px;
+  letter-spacing: 0.12em;
 
+  opacity: 0.55;
+
+  white-space: nowrap;
+}
+
+
+/* =========================
+   CENTER — MESSAGE
+========================= */
+
+.footer-message {
+  justify-self: center;
+
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+
+  opacity: 0.6;
+
+  white-space: nowrap;
+}
+
+
+/* =========================
+   RIGHT — META
+========================= */
+
+.footer-meta {
+  justify-self: end;
+
+  display: flex;
+  align-items: center;
+
+  gap: 25px;
+
+  font-size: 8px;
   letter-spacing: 0.08em;
 
-  opacity: 0.45;
+  opacity: 0.65;
+
+  white-space: nowrap;
 }
+
 
 /* =========================
    SOCIAL ICONS
@@ -6669,73 +6672,184 @@ main {
 }
 
 .footer-socials a {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
 
   display: grid;
   place-items: center;
 
-  border: 1px solid rgba(255, 216, 77, 0.25);
+  border: 1px solid rgba(255, 216, 77, 0.35);
   border-radius: 50%;
 
   color: var(--yellow);
-
   text-decoration: none;
 
-  font-size: 13px;
-
   transition:
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     background 0.3s ease,
     color 0.3s ease,
     border-color 0.3s ease;
 }
 
 .footer-socials a:hover {
-  transform: translateY(-5px) rotate(-8deg);
+  transform:
+    translateY(-4px)
+    rotate(8deg);
 
   background: var(--yellow);
   color: var(--purple-deep);
-
   border-color: var(--yellow);
 }
 
+
 /* =========================
-   META
+   TABLET
 ========================= */
 
-.footer-meta {
-  display: flex;
-  align-items: center;
-  gap: 25px;
+@media (max-width: 900px) {
 
-  font-family: var(--mono);
-  font-size: 8px;
+  .site-footer {
+    padding: 28px 5vw;
 
-  opacity: 0.4;
+    grid-template-columns: 1fr auto;
+    row-gap: 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .footer-message {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    justify-self: center;
+  }
+
+  .footer-meta {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
 }
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 600px) {
 
   .site-footer {
-    padding: 25px 5vw;
+    min-height: auto;
+
+    padding: 28px 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 24px;
   }
 
-  .footer-main {
-    flex-wrap: wrap;
-    gap: 25px;
+
+  /* Brand */
+
+  .footer-brand {
+    width: 100%;
+
+    justify-content: space-between;
+
+    gap: 10px;
+  }
+
+  .footer-mark {
+    font-size: 26px;
+  }
+
+  .footer-name {
+    font-size: 8px;
+  }
+
+
+  /* Message */
+
+  .footer-message {
+    align-self: flex-start;
+
+    justify-self: auto;
+
+    font-size: 8px;
+
+    letter-spacing: 0.13em;
+  }
+
+
+  /* Right */
+
+  .footer-meta {
+    width: 100%;
+
+    justify-self: auto;
+
+    justify-content: space-between;
+
+    gap: 15px;
   }
 
   .footer-socials {
-    order: 3;
+    gap: 6px;
+  }
 
-    width: 100%;
+  .footer-socials a {
+    width: 28px;
+    height: 28px;
+  }
 
-    justify-content: flex-start;
+}
+
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 380px) {
+
+  .site-footer {
+    padding: 25px 18px;
+  }
+
+  .footer-brand {
+    gap: 8px;
+  }
+
+  .footer-mark {
+    font-size: 23px;
+  }
+
+  .footer-name {
+    font-size: 7px;
+  }
+
+  .footer-message {
+    font-size: 7px;
   }
 
   .footer-meta {
-    margin-left: auto;
+    font-size: 7px;
+  }
+
+  .footer-socials {
+    gap: 4px;
+  }
+
+  .footer-socials a {
+    width: 25px;
+    height: 25px;
   }
 
 }

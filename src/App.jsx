@@ -4,6 +4,9 @@ import profileImg from './assets/profile.png'
 import courseraCertificate from './assets/Coursera Project Management.png'
 import nlpCertificate from './assets/NLP Certificate.jpeg'
 import pbcaCertificate from './assets/PBCA Certificate.jpeg'
+
+import nameIcon from './assets/name_icon.png'
+import nameIconBnw from './assets/name_icon_bnw.png'
 import {
   FaLinkedinIn,
   FaTelegram,
@@ -106,7 +109,11 @@ useEffect(() => {
     }}
     onClick={() => setMobileMenuOpen(false)}
   >
-    TY/
+     <img
+    src={nameIcon}
+    alt="Thu Ta Ye Yint"
+    className="brand-icon"
+  />
   </a>
 
 
@@ -180,7 +187,7 @@ useEffect(() => {
     </a>
 
     <a
-      href="#toolbox"
+      href="#skillbox"
       onMouseEnter={() => {
         setCursorNavbar(true)
         setCursorActive(false)
@@ -189,7 +196,7 @@ useEffect(() => {
       onClick={() => setMobileMenuOpen(false)}
     >
       06
-      <span>TOOLBOX</span>
+      <span>SKILLBOX</span>
     </a>
 
     <a
@@ -255,9 +262,9 @@ useEffect(() => {
       <i>↗</i>
     </a>
 
-    <a href="#toolbox" onClick={() => setMobileMenuOpen(false)}>
+    <a href="#skillbox" onClick={() => setMobileMenuOpen(false)}>
       <span>06</span>
-      TOOLBOX
+      SKILLBOX
       <i>↗</i>
     </a>
 
@@ -615,40 +622,232 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* TOOLBOX */}
+{/* SKILLBOX */}
 
-      <section className="toolbox section" id="toolbox">
-        <div className="section-meta">
-          <span>06</span>
-          <span>TOOLS IN MY TOOLBOX</span>
+<section className="skillbox section" id="skillbox">
+
+  {/* HEADER */}
+  <div className="section-meta">
+    <span>06</span>
+    <span>SKILLBOX</span>
+    <span>2026 →</span>
+  </div>
+
+  <div className="skillbox-intro">
+    <h2>
+      WHAT I KNOW.
+      <br />
+      WHAT I USE.
+      <br />
+      WHAT I'M STILL LEARNING.
+    </h2>
+
+    <span className="skill-index">
+      SELF-ASSESSED PROFICIENCY / 10
+    </span>
+  </div>
+
+
+  {/* SKILLS */}
+  <div className="skillbox-grid">
+
+    {/* CORE SKILLS */}
+    <div className="skill-group">
+
+      <div className="skill-group-header">
+        <span>01</span>
+        <h3>CORE SKILLS</h3>
+      </div>
+
+      <div className="skill-list">
+
+        <div className="skill-row">
+          <span>COMMUNICATION</span>
+          <strong>8.8</strong>
         </div>
 
-        <div className="toolbox-grid">
-          <div className="tool">
-            <span>01</span>
-            <h3>CONTENT</h3>
-            <p>Writing · Research · Storytelling</p>
-          </div>
-
-          <div className="tool">
-            <span>02</span>
-            <h3>PROJECTS</h3>
-            <p>Planning · Coordination · Execution</p>
-          </div>
-
-          <div className="tool">
-            <span>03</span>
-            <h3>LEADERSHIP</h3>
-            <p>People · Direction · Development</p>
-          </div>
-
-          <div className="tool">
-            <span>04</span>
-            <h3>BUSINESS</h3>
-            <p>Marketing · Finance · Strategy</p>
-          </div>
+        <div className="skill-row">
+          <span>LEADERSHIP</span>
+          <strong>8.6</strong>
         </div>
-      </section>
+
+        <div className="skill-row">
+          <span>CONTENT WRITING</span>
+          <strong>9.4</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>PROJECT MANAGEMENT</span>
+          <strong>8.2</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>PRESENTATION</span>
+          <strong>8.7</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>TEAM COORDINATION</span>
+          <strong>9.0</strong>
+        </div>
+
+      </div>
+    </div>
+
+
+    {/* SKILLBOX */}
+    <div className="skill-group">
+
+      <div className="skill-group-header">
+        <span>06</span>
+        <h3>SKILLBOX</h3>
+      </div>
+
+      <div className="skill-list">
+
+        <div className="skill-row">
+          <span>PROBLEM SOLVING</span>
+          <strong>9.0</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>CRITICAL THINKING</span>
+          <strong>9.2</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>RESEARCH</span>
+          <strong>8.5</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>STRATEGIC THINKING</span>
+          <strong>8.8</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>DECISION MAKING</span>
+          <strong>8.4</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>ADAPTABILITY</span>
+          <strong>8.6</strong>
+        </div>
+
+      </div>
+    </div>
+
+
+    {/* LANGUAGES */}
+    <div className="skill-group">
+
+      <div className="skill-group-header">
+        <span>03</span>
+        <h3>LANGUAGES</h3>
+      </div>
+
+      <div className="language-list">
+
+        <div className="language-row">
+          <span>MYANMAR</span>
+          <strong>NATIVE</strong>
+        </div>
+
+        <div className="language-row">
+          <span>ENGLISH</span>
+          <strong>C1</strong>
+        </div>
+
+        <div className="language-row">
+          <span>CHINESE</span>
+          <strong>HSK 2</strong>
+        </div>
+
+      </div>
+    </div>
+
+
+    {/* I DO */}
+    <div className="skill-group">
+
+      <div className="skill-group-header">
+        <span>04</span>
+        <h3>I DO</h3>
+      </div>
+
+      <div className="skill-list">
+
+        <div className="skill-row">
+          <span>WRITE</span>
+          <strong>8.8</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>LEAD</span>
+          <strong>8.8</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>ANALYZE</span>
+          <strong>9.2</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>ORGANIZE</span>
+          <strong>8.6</strong>
+        </div>
+
+        <div className="skill-row">
+          <span>CREATE</span>
+          <strong>9.1</strong>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  {/* CURRENTLY LEARNING */}
+  <div className="learning-section">
+
+    <div className="skill-group-header">
+      <span>05</span>
+      <h3>CURRENTLY LEARNING</h3>
+    </div>
+
+    <div className="learning-list">
+
+      <div className="learning-item">
+        <span>ACCA</span>
+        <strong>Foundation + Part 1</strong>
+      </div>
+
+      <div className="learning-item">
+        <span>CHINESE</span>
+        <strong>HSK 3</strong>
+      </div>
+
+      <div className="learning-item">
+        <span>Coursera</span>
+        <strong>Digital Marketer</strong>
+      </div>
+
+      <div className="learning-item">
+        <span>Coursera</span>
+        <strong>Business Intelligence</strong>
+      </div>
+
+    </div>
+
+    <div className="learning-footer">
+      STILL LEARNING →
+    </div>
+
+  </div>
+
+</section>
 
       {/* CERTIFICATIONS */}
 
@@ -935,10 +1134,7 @@ useEffect(() => {
     </div>
   </div>
 
-  <div className="contact-decoration">
-    <span>TY/26</span>
-    <span>08</span>
-  </div>
+
 
   <div className="contact-footer">
     <span>THU TA YE YINT</span>
@@ -946,76 +1142,74 @@ useEffect(() => {
   </div>
 </section>
 
-    <footer className="site-footer">
-      <div className="footer-main">
+{/* FOOTER */}
 
-        <div className="footer-brand">
-          <span>TY/</span>
-          <p>STILL LEARNING.</p>
-        </div>
+<footer className="site-footer">
 
-        <div className="footer-socials">
-          <a
-            href="https://www.linkedin.com/in/thutayeyint73/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-            onMouseEnter={() => setCursorActive(true)}
-            onMouseLeave={() => setCursorActive(false)}
-          >
-            <FaLinkedinIn />
-          </a>
+  {/* BRAND */}
+  <div className="footer-brand">
+    <span className="footer-mark">TY/</span>
+    <span className="footer-name">THU TA YE YINT</span>
+  </div>
 
-          <a
-            href=""
-            target="_blank"
-            rel="noreferrer"
-            aria-label="FaTelegram"
-            onMouseEnter={() => setCursorActive(true)}
-            onMouseLeave={() => setCursorActive(false)}
-          >
-            <FaTelegram />
-          </a>
+  {/* CENTER MESSAGE */}
+  <div className="footer-message">
+    <span>STILL LEARNING</span>
+  </div>
 
-          <a
-            href="https://www.facebook.com/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Facebook"
-            onMouseEnter={() => setCursorActive(true)}
-            onMouseLeave={() => setCursorActive(false)}
-          >
-            <FaFacebookF />
-          </a>
+  {/* RIGHT SIDE */}
+  <div className="footer-meta">
+    <span>© 2026</span>
 
-          <a
-            href="https://github.com/Savrancoeur"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            onMouseEnter={() => setCursorActive(true)}
-            onMouseLeave={() => setCursorActive(false)}
-          >
-            <FaGithub />
-          </a>
+<div className="footer-socials">
 
-          <a
-            href="mailto:mario.thuta@gmail.com"
-            aria-label="Email"
-            onMouseEnter={() => setCursorActive(true)}
-            onMouseLeave={() => setCursorActive(false)}
-          >
-            <FaEnvelope />
-          </a>
-        </div>
+  <a
+    href="https://www.linkedin.com/"
+    target="_blank"
+    rel="noreferrer"
+    aria-label="LinkedIn"
+  >
+    <FaLinkedinIn />
+  </a>
 
-        <div className="footer-meta">
-          <span>© 2026 THU TA YE YINT</span>
-          <span>TY/26</span>
-        </div>
+  <a
+    href="https://t.me/"
+    target="_blank"
+    rel="noreferrer"
+    aria-label="Telegram"
+  >
+    <FaTelegram />
+  </a>
 
-      </div>
-    </footer>
+  <a
+    href="https://www.facebook.com/"
+    target="_blank"
+    rel="noreferrer"
+    aria-label="Facebook"
+  >
+    <FaFacebookF />
+  </a>
+
+  <a
+    href="https://github.com/"
+    target="_blank"
+    rel="noreferrer"
+    aria-label="GitHub"
+  >
+    <FaGithub />
+  </a>
+
+  <a
+    href="mailto:your@email.com"
+    aria-label="Email"
+  >
+    <FaEnvelope />
+  </a>
+
+</div>
+  </div>
+
+</footer>
     </main>
   )
 }
