@@ -4,7 +4,6 @@ import profileImg from './assets/profile.png'
 import courseraCertificate from './assets/Coursera Project Management.png'
 import nlpCertificate from './assets/NLP Certificate.jpeg'
 import pbcaCertificate from './assets/PBCA Certificate.jpeg'
-
 import nameIcon from './assets/name_icon.png'
 import nameIconBnw from './assets/name_icon_bnw.png'
 import {
